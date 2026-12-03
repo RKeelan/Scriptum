@@ -23,7 +23,7 @@
     "rnn",
     "svg"
   ],
-  "author": "Richard Keelan",
+  "author": "R. Keelan",
   "license": "MIT",
   "devDependencies": {
     "@biomejs/biome": "2.4.8",
