@@ -300,7 +300,7 @@ function parseMdnOutput(raw, numComponents, bias) {
     if (sigmas[i] < 0.0001)
       sigmas[i] = 0.0001;
   }
-  const eps = 0.00000001;
+  const eps = 1e-8;
   for (let i = 0;i < rhos.length; i++) {
     const v = rhos[i];
     if (v < eps - 1)
@@ -431,7 +431,7 @@ function alignCoords(coords) {
     sumXY += c.x * c.y;
   }
   const denom = n * sumXX - sumX * sumX;
-  if (Math.abs(denom) < 0.0000000001)
+  if (Math.abs(denom) < 1e-10)
     return coords;
   const slope = (n * sumXY - sumX * sumY) / denom;
   const offset = (sumY - slope * sumX) / n;
@@ -588,7 +588,7 @@ function outlinePath(stroke, options) {
       ty = next.y - prev.y;
     }
     const len = Math.sqrt(tx * tx + ty * ty);
-    if (len < 0.0000000001) {
+    if (len < 1e-10) {
       normals.push({ x: 0, y: 1 });
     } else {
       normals.push({ x: -ty / len, y: tx / len });
@@ -737,5 +737,5 @@ export {
   synthesize
 };
 
-//# debugId=FD0EFF3A4EB9583764756E2164756E21
+//# debugId=7F354A509408D39F64756E2164756E21
 //# sourceMappingURL=index.js.map
