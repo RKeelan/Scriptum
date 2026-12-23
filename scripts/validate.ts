@@ -60,15 +60,19 @@ async function main() {
   const refPath = resolve(import.meta.dir, "reference-values.json");
   const refData: ReferenceData = JSON.parse(readFileSync(refPath, "utf-8"));
 
-  console.log(`Reference: text='${refData.text}', ${refData.num_steps} steps, bias=${refData.bias}`);
+  console.log(
+    `Reference: text='${refData.text}', ${refData.num_steps} steps, bias=${refData.bias}`,
+  );
 
   // Load weights
   const weightsPath = resolve(import.meta.dir, "..", "weights", "synthesis.bin");
   const weightsBuffer = readFileSync(weightsPath);
-  const weights = loadWeights(weightsBuffer.buffer.slice(
-    weightsBuffer.byteOffset,
-    weightsBuffer.byteOffset + weightsBuffer.byteLength,
-  ));
+  const weights = loadWeights(
+    weightsBuffer.buffer.slice(
+      weightsBuffer.byteOffset,
+      weightsBuffer.byteOffset + weightsBuffer.byteLength,
+    ),
+  );
 
   const lstm1Kernel = weights.lstm1_kernel?.data;
   const lstm1Bias = weights.lstm1_bias?.data;
@@ -81,9 +85,18 @@ async function main() {
   const gmmWeights = weights.gmm_weights?.data;
   const gmmBias = weights.gmm_bias?.data;
 
-  if (!lstm1Kernel || !lstm1Bias || !lstm2Kernel || !lstm2Bias ||
-      !lstm3Kernel || !lstm3Bias || !attnWeights || !attnBias ||
-      !gmmWeights || !gmmBias) {
+  if (
+    !lstm1Kernel ||
+    !lstm1Bias ||
+    !lstm2Kernel ||
+    !lstm2Bias ||
+    !lstm3Kernel ||
+    !lstm3Bias ||
+    !attnWeights ||
+    !attnBias ||
+    !gmmWeights ||
+    !gmmBias
+  ) {
     throw new Error("Missing weight tensors");
   }
 
@@ -120,8 +133,16 @@ async function main() {
 
     // Attention
     [window, kappa] = attentionStep(
-      window, x, h1, kappa, charOneHots, charLen, ALPHABET_SIZE,
-      attnWeights, attnBias, NUM_ATTENTION_COMPONENTS,
+      window,
+      x,
+      h1,
+      kappa,
+      charOneHots,
+      charLen,
+      ALPHABET_SIZE,
+      attnWeights,
+      attnBias,
+      NUM_ATTENTION_COMPONENTS,
     );
 
     // LSTM 2
@@ -152,12 +173,12 @@ async function main() {
 
     console.log(
       `Step ${refStep.step}: ` +
-      `h1 max=${h1Err.toFixed(6)} mean=${h1Mean.toFixed(6)} | ` +
-      `window max=${windowErr.toFixed(6)} | ` +
-      `kappa max=${kappaErr.toFixed(6)} | ` +
-      `h3 max=${h3Err.toFixed(6)} | ` +
-      `gmm max=${gmmErr.toFixed(6)} mean=${gmmMean.toFixed(6)} ` +
-      (ok ? "OK" : "FAIL"),
+        `h1 max=${h1Err.toFixed(6)} mean=${h1Mean.toFixed(6)} | ` +
+        `window max=${windowErr.toFixed(6)} | ` +
+        `kappa max=${kappaErr.toFixed(6)} | ` +
+        `h3 max=${h3Err.toFixed(6)} | ` +
+        `gmm max=${gmmErr.toFixed(6)} mean=${gmmMean.toFixed(6)} ` +
+        (ok ? "OK" : "FAIL"),
     );
 
     if (!ok) allOk = false;
