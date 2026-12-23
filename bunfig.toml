@@ -1,2 +1,15 @@
 [install]
 exact = true
+
+[lint]
+maxWarnings = 0
+
+[lint.rules]
+eqeqeq = ["error", "always", { null = "ignore" }]
+
+[fmt]
+printWidth = 100
+ignorePatterns = ["*.html", "*.md", "*.toml", "*.yml", "scripts/reference-values.json"]
+
+[fmt.sortImports]
+newlinesBetween = false
