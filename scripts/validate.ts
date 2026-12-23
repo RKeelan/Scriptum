@@ -9,7 +9,6 @@ import { attentionStep } from "../src/attention.js";
 import { ALPHABET_SIZE, encodeText, oneHot } from "../src/encoding.js";
 import { lstmStep } from "../src/lstm.js";
 import { concat, matVecMul, vecAdd } from "../src/math.js";
-import { parseMdnOutput } from "../src/mdn.js";
 import { loadWeights } from "../src/weights.js";
 
 const NUM_UNITS = 400;
